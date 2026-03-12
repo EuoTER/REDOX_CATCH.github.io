@@ -305,6 +305,10 @@ font-size:22px;
 
 }
 
+canvas{
+touch-action:none;
+}
+
 </style>
 </head>
 
@@ -618,14 +622,29 @@ ctx.fill()
 
 })
 
+if(hitFlash>0){
+
+ctx.fillStyle="rgba(255,0,0,0.3)"
+ctx.fillRect(0,0,600,400)
+
+hitFlash--
+
+}
+
+// Mouse control (คอม)
 canvas.addEventListener("mousemove",(e)=>{
+
+if(!basket) return
 
 const rect=canvas.getBoundingClientRect()
 basket.x=e.clientX-rect.left-basket.width/2
 
 })
 
+// Touch control (มือถือ)
 canvas.addEventListener("touchmove",(e)=>{
+
+if(!basket) return
 
 e.preventDefault()
 
@@ -640,24 +659,6 @@ if(pos > canvas.width - basket.width) pos = canvas.width - basket.width
 basket.x = pos
 
 })
-
-canvas.addEventListener("touchstart",(e)=>{
-
-const rect=canvas.getBoundingClientRect()
-const touch=e.touches[0]
-
-basket.x=touch.clientX-rect.left-basket.width/2
-
-})
-
-if(hitFlash>0){
-
-ctx.fillStyle="rgba(255,0,0,0.3)"
-ctx.fillRect(0,0,600,400)
-
-hitFlash--
-
-}
 
 function loop(){
 
