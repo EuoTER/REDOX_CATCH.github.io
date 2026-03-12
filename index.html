@@ -588,6 +588,26 @@ basket.x=e.clientX-rect.left-basket.width/2
 
 })
 
+canvas.addEventListener("touchmove",(e)=>{
+
+e.preventDefault()
+
+const rect=canvas.getBoundingClientRect()
+const touch=e.touches[0]
+
+basket.x=touch.clientX-rect.left-basket.width/2
+
+})
+
+canvas.addEventListener("touchstart",(e)=>{
+
+const rect=canvas.getBoundingClientRect()
+const touch=e.touches[0]
+
+basket.x=touch.clientX-rect.left-basket.width/2
+
+})
+
 if(hitFlash>0){
 
 ctx.fillStyle="rgba(255,0,0,0.3)"
